@@ -454,7 +454,12 @@ class IslandNotificationListener : NotificationListenerService() {
             if (!IslandStateHolder.replyMode.value && IslandStateHolder.activity.value.key == notifKey) {
                 IslandStateHolder.setExpanded(false)
                 delay(1800L)
-                if (!IslandStateHolder.replyMode.value) {
+                // Don't kill the notification if the user manually re-expanded it to read or act
+                if (
+                    !IslandStateHolder.replyMode.value &&
+                    !IslandStateHolder.expanded.value &&
+                    IslandStateHolder.activity.value.key == notifKey
+                ) {
                     IslandStateHolder.removeByKey(notifKey)
                 }
             }

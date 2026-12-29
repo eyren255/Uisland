@@ -251,22 +251,35 @@ internal fun DownloadExpanded(
 
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (dl.isComplete) {
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .background(OledColors.Green.copy(alpha = 0.2f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    AnimatedCheckmark(color = OledColors.Green, size = 16.dp, animate = !reduced)
+            // 38dp ring badge: progress arc wrapping download glyph (or green check on complete)
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.12f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                DownloadProgressRing(
+                    dl = dl,
+                    size = 38.dp,
+                    strokeWidth = 2.5.dp,
+                    iconSize = 18.dp,
+                    reduced = reduced,
+                )
+                if (!dl.isComplete) {
+                    Icon(
+                        imageVector = Icons.Rounded.Download,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(17.dp),
+                    )
                 }
             }
             Column(
@@ -281,7 +294,7 @@ internal fun DownloadExpanded(
                             onCollapse()
                         }
                     },
-                verticalArrangement = Arrangement.spacedBy(1.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
                     dl.title,
@@ -292,7 +305,7 @@ internal fun DownloadExpanded(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    dl.subtitle.ifBlank { if (dl.isComplete) "Complete" else "$pct%" },
+                    dl.subtitle.ifBlank { if (dl.isComplete) "Complete" else if (dl.indeterminate) "Downloading…" else "$pct% downloaded" },
                     color = if (dl.isComplete) OledColors.Green else Color.White.copy(alpha = 0.60f),
                     fontSize = 12.sp,
                     maxLines = 1,
@@ -314,24 +327,33 @@ internal fun DownloadExpanded(
                     }
                 }
             } else if (!dl.isComplete) {
-                Text(
-                    if (dl.indeterminate) "..." else "$pct%",
-                    color = accent,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    style = TextStyle(fontFeatureSettings = "tnum"),
-                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(accent.copy(alpha = 0.14f))
+                        .border(0.5.dp, accent.copy(alpha = 0.30f), RoundedCornerShape(10.dp))
+                        .padding(horizontal = 9.dp, vertical = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        if (dl.indeterminate) "•••" else "$pct%",
+                        color = accent,
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        style = TextStyle(fontFeatureSettings = "tnum"),
+                    )
+                }
             }
         }
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(4.dp)
+                .height(5.dp)
                 .drawBehind {
                     val r = CornerRadius(size.height / 2f, size.height / 2f)
                     drawRoundRect(
-                        color = Color.White.copy(alpha = 0.14f),
+                        color = Color.White.copy(alpha = 0.10f),
                         size = size,
                         cornerRadius = r,
                     )
@@ -343,7 +365,11 @@ internal fun DownloadExpanded(
                         val clampedEnd = (x + segW).coerceIn(0f, size.width)
                         if (clampedEnd > clampedStart) {
                             drawRoundRect(
-                                color = accent,
+                                brush = Brush.horizontalGradient(
+                                    colors = listOf(Color(0xFF0284C7), accent, Color(0xFF7DD3FC)),
+                                    startX = clampedStart,
+                                    endX = clampedEnd,
+                                ),
                                 topLeft = Offset(clampedStart, 0f),
                                 size = Size(clampedEnd - clampedStart, size.height),
                                 cornerRadius = r,
@@ -351,11 +377,26 @@ internal fun DownloadExpanded(
                         }
                     } else {
                         val fillW = size.width * animFrac
-                        drawRoundRect(
-                            color = accent,
-                            size = Size(fillW, size.height),
-                            cornerRadius = r,
-                        )
+                        if (fillW > 1f) {
+                            val barBrush = if (dl.isComplete) {
+                                Brush.horizontalGradient(
+                                    colors = listOf(Color(0xFF16A34A), OledColors.Green),
+                                    startX = 0f,
+                                    endX = fillW,
+                                )
+                            } else {
+                                Brush.horizontalGradient(
+                                    colors = listOf(Color(0xFF0284C7), accent, Color(0xFF7DD3FC)),
+                                    startX = 0f,
+                                    endX = fillW,
+                                )
+                            }
+                            drawRoundRect(
+                                brush = barBrush,
+                                size = Size(fillW, size.height),
+                                cornerRadius = r,
+                            )
+                        }
                         if (shimmerPos >= 0f && fillW > 12f) {
                             val sw = (fillW * 0.42f).coerceAtLeast(24f)
                             val sx = -sw + (fillW + sw * 1.4f) * shimmerPos
@@ -364,7 +405,7 @@ internal fun DownloadExpanded(
                             if (end > start) {
                                 drawRoundRect(
                                     brush = Brush.horizontalGradient(
-                                        colors = listOf(Color.Transparent, Color.White.copy(alpha = 0.45f), Color.Transparent),
+                                        colors = listOf(Color.Transparent, Color.White.copy(alpha = 0.50f), Color.Transparent),
                                         startX = sx,
                                         endX = sx + sw,
                                     ),
