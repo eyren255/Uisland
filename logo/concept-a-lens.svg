@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Uisland — Concept A: Lens Pill</title>
+  <!-- Outer horizontal stadium pill with punched camera cutout (right) and status dot (left) -->
+  <path fill="#000000" fill-rule="evenodd" d="
+    M 76 76
+    H 180
+    A 52 52 0 0 1 180 180
+    H 76
+    A 52 52 0 0 1 76 76
+    Z
+    M 176 128
+    m -22 0
+    a 22 22 0 1 0 44 0
+    a 22 22 0 1 0 -44 0
+    Z
+    M 80 128
+    m -12 0
+    a 12 12 0 1 0 24 0
+    a 12 12 0 1 0 -24 0
+    Z
+  "/>
+</svg>

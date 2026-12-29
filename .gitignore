@@ -1,0 +1,29 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Packaged binaries & signing secrets
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# Local design references & device debug screenshots (may contain personal photos)
+reference/
+
+# Generated local graph index
+graphify-out/
+
+# OS junk
+.DS_Store
+Thumbs.db
