@@ -86,8 +86,10 @@ object LyricsEngine {
             .ifEmpty { if (cleanTitle != title || cleanArtist != artist) queryGet(cleanTitle, cleanArtist, durationSec) else emptyList() }
             .ifEmpty { querySearch(cleanTitle, cleanArtist, durationSec) }
 
-        synchronized(cacheLock) {
-            cache[cacheKey] = exact
+        if (exact.isNotEmpty()) {
+            synchronized(cacheLock) {
+                cache[cacheKey] = exact
+            }
         }
         return exact
     }
@@ -130,8 +132,8 @@ object LyricsEngine {
     private fun httpGet(urlStr: String): String? {
         val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
-            connectTimeout = 4000
-            readTimeout = 4000
+            connectTimeout = 7000
+            readTimeout = 7000
             setRequestProperty("User-Agent", "Uisland/0.4.0 (Android)")
         }
         return try {
