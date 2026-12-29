@@ -134,7 +134,7 @@ object LyricsEngine {
             requestMethod = "GET"
             connectTimeout = 7000
             readTimeout = 7000
-            setRequestProperty("User-Agent", "Uisland/0.4.0 (Android)")
+            setRequestProperty("User-Agent", "Uisland/0.4.0-beta (Android)")
         }
         return try {
             if (conn.responseCode !in 200..299) null

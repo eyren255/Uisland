@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Uisland</string>
+    <string name="app_name">Uisland Beta</string>
     <string name="accessibility_service_label">Uisland Overlay</string>
     <string name="accessibility_service_description">Draws the Dynamic Island pill around the punch-hole camera cutout.</string>
     <string name="notification_listener_label">Uisland Notifications</string>

@@ -107,9 +107,31 @@ import com.uisland.app.IslandStateHolder
 import com.uisland.app.ui.theme.OledColors
 
 @Composable
-internal fun Header(title: String, subtitle: String) {
+internal fun BetaBadge(label: String = "BETA") {
+    Text(
+        text = label,
+        color = OledColors.Accent,
+        fontSize = 10.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 0.8.sp,
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(OledColors.AccentSoft)
+            .border(0.75.dp, OledColors.Accent.copy(alpha = 0.45f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+    )
+}
+
+@Composable
+internal fun Header(title: String, subtitle: String, badge: String? = null) {
     Column(modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)) {
-        Text(title, color = OledColors.TextPrimary, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(title, color = OledColors.TextPrimary, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            if (badge != null) BetaBadge(badge)
+        }
         Text(subtitle, color = OledColors.TextSecondary, fontSize = 13.sp)
     }
 }

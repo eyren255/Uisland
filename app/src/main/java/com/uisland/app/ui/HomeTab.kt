@@ -120,7 +120,7 @@ internal fun HomeTab(
     onRequestBattery: () -> Unit,
     onOpenAppInfo: () -> Unit,
 ) {
-    Header("Uisland", "Dynamic Island for Samsung One UI")
+    Header("Uisland", "Dynamic Island for Samsung One UI", badge = "BETA")
 
     OledCard {
         Row(

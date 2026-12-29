@@ -6,6 +6,7 @@
 
 <p>
   <a href="https://github.com/eyren255/Uisland/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/release-v0.4.0-0B121A?style=flat-square&labelColor=06080B&color=38BDF8" alt="Release v0.4.0" /></a>
+  <img src="https://img.shields.io/badge/status-beta-0B121A?style=flat-square&labelColor=06080B&color=38BDF8" alt="Beta" />
   <img src="https://img.shields.io/badge/Android-13%2B%20(API%2033%2B)-0B121A?style=flat-square&labelColor=06080B&color=7DD3FC" alt="Android 13+ (API 33+)" />
   <img src="https://img.shields.io/badge/One%20UI-7%20%2F%208-0B121A?style=flat-square&labelColor=06080B&color=38BDF8" alt="Samsung One UI 7/8" />
   <img src="https://img.shields.io/badge/Kotlin-2.0.21-0B121A?style=flat-square&labelColor=06080B&color=7DD3FC" alt="Kotlin 2.0.21" />

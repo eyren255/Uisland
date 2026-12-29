@@ -310,7 +310,19 @@ internal fun SettingsTab(
     SectionLabel("ABOUT")
 
     OledCard {
-        Text("Uisland v0.4.0", color = OledColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        val context = LocalContext.current
+        val versionName = remember(context) {
+            runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
+        }
+        val isBeta = versionName.contains("beta", ignoreCase = true)
+        val displayVersion = versionName.removeSuffix("-beta").ifBlank { "0.4.0" }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("Uisland v$displayVersion", color = OledColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            if (isBeta) BetaBadge("BETA")
+        }
         Spacer(Modifier.height(4.dp))
         Text("120Hz Liquid Obsidian One UI overlay", color = OledColors.TextSecondary, fontSize = 12.sp)
     }
